@@ -18,7 +18,6 @@ cd newproject
 
 mkdir analysis output
 touch README.md
-echo "# Project Name: DSI Consulting Inc." > README.md
 touch analysis/main.py
 
 # download client data
@@ -35,7 +34,7 @@ mkdir data
 # 2. Move the ./rawdata directory to ./data/raw (eg. move it into ./data and rename it to raw)
 mv rawdata data/raw
 # 3. List the contents of the ./data/raw directory
-ls raw
+ls data/raw
 # 4. Create the directory ./data/processed, 
 #    then create the following sub-directories within it: server_logs, user_logs, and event_logs
 cd data
@@ -50,13 +49,11 @@ cp *server*.log ../processed/server_logs
 cp *user*.log ../processed/user_logs
 cp *event*.log ../processed/event_logs
 # 7. For user privacy, remove all files containing IP addresses (files with "ipaddr" in the filename) from ./data/raw and ./data/processed/user_logs
-
 rm *ipaddr*
 cd ..
 cd processed
 cd user_logs
 rm *ipaddr*
-
 
 # 8. Create a file named ./data/inventory.txt that lists all the files in the subfolders of ./data/processed
 cd ..
@@ -65,4 +62,4 @@ touch inventory.txt
 ls -R processed > inventory.txt
 ###########################################
 
-echo "Project setup is complete!"
+echo "Project setup is complete"
